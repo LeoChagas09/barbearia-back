@@ -21,3 +21,12 @@ model User {
   password  String
   createdAt DateTime @default(now())
 }
+
+model service {
+  id_service  String   @id @db.VarChar(32)
+  name        String
+  description String?
+  price       Float
+  duration    Int
+  createdAt   DateTime @default(now())
+}

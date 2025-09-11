@@ -7,4 +7,10 @@ export class UserRepository {
     const newUser = await prisma.user.create({ data });
     return newUser;
   }
+
+  async findLogin(email: string): Promise<IUser | null> {
+    return prisma.user.findUnique({
+      where: { email },
+    });
+  }
 }

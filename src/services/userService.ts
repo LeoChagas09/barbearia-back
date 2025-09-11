@@ -3,6 +3,7 @@ import { CreateUserInput, IUser } from "../entities/userEntity";
 import { UserRepository } from "../repositories/userRepository";
 import { UtilLog } from "../utils/utilLog";
 import { ConflictError, InternalServerError } from "../errors/AppError";
+import Criptografar from "../utils/criptografar";
 
 export class UserService {
   constructor(private userRepository: UserRepository) {}
@@ -16,12 +17,10 @@ export class UserService {
 
       const userId = randomUUID();
 
-      const userData = {
-        id: userId,
-        ...data,
-      };
+      data.password = await Criptografar.criptografarSenha(data.password);
+      data.id = userId;
 
-      const user = await this.userRepository.insert(userData);
+      const user = await this.userRepository.insert(data);
       UtilLog.sucesso(`Usuário criado com sucesso: ${user.email}`);
       return user;
     } catch (error) {

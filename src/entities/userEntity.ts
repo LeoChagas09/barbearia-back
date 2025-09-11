@@ -17,6 +17,7 @@ export const userSchema = z.object({
 
 // Schema para criação de usuário (sem id e createdAt)
 export const createUserSchema = z.object({
+  id: z.string().max(32),
   email: z.email("Email inválido"),
   password: z.string().min(6, "Senha deve ter pelo menos 6 caracteres").max(100)
 });
